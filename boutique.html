@@ -1,0 +1,842 @@
+
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BNBM E-Commerce : votre marketplace en ligne.">
+    <title>BNBM E-Commerce</title>
+
+    <!-- Bulma -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+
+    <!-- Notre CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- BARRE PRINCIPALE -->
+    <header class="main-header">
+        <div class="header-content">
+
+            <a href="index.html" class="brand">
+                <span class="brand-name">BNBM</span>
+                <span class="brand-subtitle">Shop</span>
+            </a>
+
+            <div class="header-search">
+                <input
+                    type="search"
+                    id="product-search"
+                    placeholder="Rechercher un produit..."
+                    aria-label="Rechercher un produit">
+
+                <button id="search-button" type="button" aria-label="Rechercher">
+                    🔍
+                </button>
+            </div>
+
+            <div class="header-actions">
+                <label for="language-select" class="language-label">Langue</label>
+                <select id="language-select" aria-label="Choisir la langue">
+                    <option value="fr">🇫🇷 Français</option>
+                    <option value="en">🇬🇧 English</option>
+                    <option value="ar">🇹🇳 العربية</option>
+                </select>
+
+                <a href="#commande" class="header-link" id="orders-link">
+                    Mes commandes
+                </a>
+
+                <a href="#panier" class="header-cart">
+                    🛒 <span id="cart-label">Panier</span>
+                    <span id="cart-count">0</span>
+                </a>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- MENU DES CATÉGORIES -->
+    <nav class="category-navbar">
+        <div class="container category-menu">
+            <a href="#produits" id="all-products-link">☰ Tous les produits</a>
+            <a href="#produits" data-shortcut-category="informatique">Informatique</a>
+            <a href="#produits" data-shortcut-category="telephones">Téléphones</a>
+            <a href="#produits" data-shortcut-category="vetements">Vêtements</a>
+            <a href="#produits" data-shortcut-category="maison">Maison</a>
+            <a href="#produits" data-shortcut-category="beaute">Beauté</a>
+            <a href="#produits" data-shortcut-category="sport">Sport</a>
+        </div>
+    </nav>
+
+    <main>
+
+        <!-- BANNIÈRE -->
+        <section class="hero-banner">
+            <div class="container hero-content">
+                <div>
+                    <span class="hero-tag" id="hero-tag">BIENVENUE CHEZ BNBM-shop</span>
+                    <h1 id="hero-title">Tout ce que vous aimez, au même endroit.</h1>
+                    <p id="hero-description">
+                        Découvrez nos produits et profitez de nos offres.
+                    </p>
+                    <a href="#produits" class="button hero-button" id="hero-button">
+                        Découvrir la boutique
+                    </a>
+                </div>
+
+                <div class="hero-illustration" aria-hidden="true">
+                    🛍️
+                </div>
+            </div>
+        </section>
+
+        <!-- AVANTAGES -->
+        <section class="container benefits">
+            <div class="benefit-item">
+                <span>🚚</span>
+                <div>
+                    <strong id="benefit-delivery">Livraison</strong>
+                    <p id="benefit-delivery-text">Simple et pratique</p>
+                </div>
+            </div>
+
+            <div class="benefit-item">
+                <span>🔒</span>
+                <div>
+                    <strong id="benefit-payment">Paiement</strong>
+                    <p id="benefit-payment-text">Options de paiement</p>
+                </div>
+            </div>
+
+            <div class="benefit-item">
+                <span>⭐</span>
+                <div>
+                    <strong id="benefit-quality">Qualité</strong>
+                    <p id="benefit-quality-text">Des produits variés</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- BOUTIQUE -->
+        <section class="container shop-section" id="produits">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-kicker" id="shop-kicker">NOTRE SÉLECTION</span>
+                    <h2 id="shop-title">Découvrez nos produits</h2>
+                    <p id="shop-description">
+                        Des produits pour tous les besoins et tous les budgets.
+                    </p>
+                </div>
+                
+            </div>
+
+            <!-- RECHERCHE ET FILTRE -->
+            <div class="shop-filters">
+
+                <div class="filter-field">
+                    <label for="category-filter" id="category-label">
+                        Catégorie
+                    </label>
+                    <select id="category-filter">
+                        <option value="all">Toutes les catégories</option>
+                    </select>
+                </div>
+
+                <button class="button reset-button" id="reset-filters" type="button">
+                    Réinitialiser
+                </button>
+
+            </div>
+
+          <!-- MES PRODUITS -->
+
+<div class="columns is-multiline" id="product-list">
+    <div class="column is-12-mobile is-6-tablet is-3-desktop product-item" data-id="p01" data-category="informatique" data-price="1800" data-name-fr="Ordinateur portable" data-name-en="Laptop" data-name-ar="حاسوب محمول">
+        <article class="product-card">
+            <div class="product-image"><img src="image_ec/pc portable.png" alt="Ordinateur portable" loading="lazy"></div>
+            <div class="product-information">
+                <p class="product-category">Informatique</p>
+                <h3 class="product-name">Ordinateur portable</h3>
+                <p class="product-price">1800 DT</p>
+                <button type="button" class="button is-primary add-button" data-product-id="p01">Ajouter au panier</button>
+            </div>
+        </article>
+    </div>
+    <div class="column is-12-mobile is-6-tablet is-3-desktop product-item" data-id="p02" data-category="informatique" data-price="2200" data-name-fr="Ordinateur de bureau" data-name-en="Desktop computer" data-name-ar="حاسوب مكتبي">
+        <article class="product-card">
+            <div class="product-image"><img src="image_ec/ord-bureau.png" alt="Ordinateur de bureau" loading="lazy"></div>
+            <div class="product-information">
+                <p class="product-category">Informatique</p>
+                <h3 class="product-name">Ordinateur de bureau</h3>
+                <p class="product-price">2200 DT</p>
+                <button type="button" class="button is-primary add-button" data-product-id="p02">Ajouter au panier</button>
+            </div>
+        </article>
+    </div>
+    <div class="column is-12-mobile is-6-tablet is-3-desktop product-item" data-id="p03" data-category="informatique" data-price="120" data-name-fr="Clavier mécanique" data-name-en="Mechanical keyboard" data-name-ar="لوحة مفاتيح ميكانيكية">
+        <article class="product-card">
+            <div class="product-image"><img src="image_ec/clavier.png" alt="Clavier mécanique" loading="lazy"></div>
+            <div class="product-information">
+                <p class="product-category">Informatique</p>
+                <h3 class="product-name">Clavier mécanique</h3>
+                <p class="product-price">120 DT</p>
+                <button type="button" class="button is-primary add-button" data-product-id="p03">Ajouter au panier</button>
+            </div>
+        </article>
+    </div>
+    <div class="column is-12-mobile is-6-tablet is-3-desktop product-item" data-id="p04" data-category="informatique" data-price="55" data-name-fr="Souris sans fil" data-name-en="Wireless mouse" data-name-ar="فأرة لاسلكية">
+        <article class="product-card">
+            <div class="product-image"><img src="image_ec/souris.png" alt="Souris sans fil" loading="lazy"></div>
+            <div class="product-information">
+                <p class="product-category">Informatique</p>
+                <h3 class="product-name">Souris sans fil</h3>
+                <p class="product-price">55 DT</p>
+                <button type="button" class="button is-primary add-button" data-product-id="p04">Ajouter au panier</button>
+            </div>
+        </article>
+    </div>
+    <div class="column is-12-mobile is-6-tablet is-3-desktop product-item" data-id="p05" data-category="informatique" data-price="450" data-name-fr="Imprimante multifonction" data-name-en="Multifunction printer" data-name-ar="طابعة متعددة الوظائف">
+        <article class="product-card">
+            <div class="product-image"><img src="image_ec/imprimante.png" alt="Imprimante multifonction" loading="lazy"></div>
+            <div class="product-information">
+                <p class="product-category">Informatique</p>
+                <h3 class="product-name">Imprimante multifonction</h3>
+                <p class="product-price">450 DT</p>
+                <button type="button" class="button is-primary add-button" data-product-id="p05">Ajouter au panier</button>
+            </div>
+        </article>
+    </div>
+    <div class="column is-12-mobile is-6-tablet is-3-desktop product-item" data-id="p06" data-category="telephones" data-price="950" data-name-fr="Smartphone" data-name-en="Smartphone" data-name-ar="هاتف ذكي">
+        <article class="product-card">
+            <div class="product-image"><img src="image_ec/phone.png" alt="Smartphone" loading="lazy"></div>
+            <div class="product-information">
+                <p class="product-category">Téléphone et tablette</p>
+                <h3 class="product-name">Smartphone</h3>
+                <p class="product-price">950 DT</p>
+                <button type="button" class="button is-primary add-button" data-product-id="p06">Ajouter au panier</button>
+            </div>
+        </article>
+    </div>
+    <div class="column is-12-mobile is-6-tablet is-3-desktop product-item" data-id="p07" data-category="telephones" data-price="1250" data-name-fr="Smartphone Pro" data-name-en="Smartphone Pro" data-name-ar="هاتف ذكي برو">
+        <article class="product-card">
+            <div class="product-image"><img src="image_ec/phone pro.png" alt="Smartphone Pro" loading="lazy"></div>
+            <div class="product-information">
+                <p class="product-category">éléphone et tablette</p>
+                <h3 class="product-name">Smartphone Pro</h3>
+                <p class="product-price">1250 DT</p>
+                <button type="button" class="button is-primary add-button" data-product-id="p07">Ajouter au panier</button>
+            </div>
+        </article>
+    </div>
+    <div class="column is-12-mobile is-6-tablet is-3-desktop product-item" data-id="p08" data-category="telephones" data-price="650" data-name-fr="Tablette tactile" data-name-en="Tablet" data-name-ar="جهاز لوحي">
+        <article class="product-card">
+            <div class="product-image"><img src="image_ec/tablette.png" alt="Tablette tactile" loading="lazy"></div>
+            <div class="product-information">
+                <p class="product-category">éléphone et tablette</p>
+                <h3 class="product-name">Tablette tactile</h3>
+                <p class="product-price">650 DT</p>
+                <button type="button" class="button is-primary add-button" data-product-id="p08">Ajouter au panier</button>
+            </div>
+        </article>
+    </div>
+    <div class="column is-12-mobile is-6-tablet is-3-desktop product-item" data-id="p09" data-category="telephones" data-price="350" data-name-fr="Téléphone classique" data-name-en="Feature phone" data-name-ar="هاتف عادي">
+        <article class="product-card">
+            <div class="product-image"><img src="image_ec/tel-classique.png" alt="Téléphone classique" loading="lazy"></div>
+            <div class="product-information">
+                <p class="product-category">éléphone et tablette</p>
+                <h3 class="product-name">Téléphone classique</h3>
+                <p class="product-price">350 DT</p>
+                <button type="button" class="button is-primary add-button" data-product-id="p09">Ajouter au panier</button>
+            </div>
+        </article>
+    </div>
+    <div class="column is-12-mobile is-6-tablet is-3-desktop product-item" data-id="p10" data-category="telephones" data-price="35" data-name-fr="Chargeur rapide" data-name-en="Fast charger" data-name-ar="شاحن سريع">
+        <article class="product-card">
+            <div class="product-image"><img src="image_ec/chargeur.png" alt="Chargeur rapide" loading="lazy"></div>
+            <div class="product-information">
+                <p class="product-category">éléphone et tablette</p>
+                <h3 class="product-name">Chargeur rapide</h3>
+                <p class="product-price">35 DT</p>
+                <button type="button" class="button is-primary add-button" data-product-id="p10">Ajouter au panier</button>
+            </div>
+        </article>
+    </div>
+    <div class="column is-12-mobile is-6-tablet is-3-desktop product-item" data-id="p11" data-category="vetements" data-price="45" data-name-fr="T-shirt classique" data-name-en="Classic T-shirt" data-name-ar="قميص تي شيرت">
+        <article class="product-card">
+            <div class="product-image"><img src="image_ec/haut.png" alt="T-shirt classique" loading="lazy"></div>
+            <div class="product-information">
+                <p class="product-category">vêtements et chaussures</p>
+                <h3 class="product-name">T-shirt classique</h3>
+                <p class="product-price">45 DT</p>
+                <button type="button" class="button is-primary add-button" data-product-id="p11">Ajouter au panier</button>
+            </div>
+        </article>
+    </div>
+    <div class="column is-12-mobile is-6-tablet is-3-desktop product-item" data-id="p12" data-category="vetements" data-price="95" data-name-fr="Jean moderne" data-name-en="Modern jeans" data-name-ar="بنطال جينز">
+        <article class="product-card">
+            <div class="product-image"><img src="image_ec/jean.png" alt="Jean moderne" loading="lazy"></div>
+            <div class="product-information">
+                <p class="product-category">vêtements et chaussures</p>
+                <h3 class="product-name">Jean moderne</h3>
+                <p class="product-price">95 DT</p>
+                <button type="button" class="button is-primary add-button" data-product-id="p12">Ajouter au panier</button>
+            </div>
+        </article>
+    </div>
+    <div class="column is-12-mobile is-6-tablet is-3-desktop product-item" data-id="p13" data-category="vetements" data-price="140" data-name-fr="Chaussures sport" data-name-en="Sports shoes" data-name-ar="حذاء رياضي">
+        <article class="product-card">
+            <div class="product-image"><img src="image_ec/chau_sport.png" alt="Chaussures sport" loading="lazy"></div>
+            <div class="product-information">
+                <p class="product-category">vêtements et chaussures</p>
+                <h3 class="product-name">Chaussures sport</h3>
+                <p class="product-price">140 DT</p>
+                <button type="button" class="button is-primary add-button" data-product-id="p13">Ajouter au panier</button>
+            </div>
+        </article>
+    </div>
+    <div class="column is-12-mobile is-6-tablet is-3-desktop product-item" data-id="p14" data-category="vetements" data-price="180" data-name-fr="Veste élégante" data-name-en="Stylish jacket" data-name-ar="سترة أنيقة">
+        <article class="product-card">
+            <div class="product-image"><img src="image_ec/veste-homme.png" alt="Veste élégante" loading="lazy"></div>
+            <div class="product-information">
+                <p class="product-category">vêtements et chaussures</p>
+                <h3 class="product-name">Veste élégante</h3>
+                <p class="product-price">180 DT</p>
+                <button type="button" class="button is-primary add-button" data-product-id="p14">Ajouter au panier</button>
+            </div>
+        </article>
+    </div>
+    <div class="column is-12-mobile is-6-tablet is-3-desktop product-item" data-id="p15" data-category="vetements" data-price="110" data-name-fr="Sac à main" data-name-en="Handbag" data-name-ar="حقيبة يد">
+        <article class="product-card">
+            <div class="product-image"><img src="image_ec/sace_a_main.png" alt="Sac à main" loading="lazy"></div>
+            <div class="product-information">
+                <p class="product-category">vêtements et chaussures</p>
+                <h3 class="product-name">Sac à main</h3>
+                <p class="product-price">110 DT</p>
+                <button type="button" class="button is-primary add-button" data-product-id="p15">Ajouter au panier</button>
+            </div>
+        </article>
+    </div>
+    <div class="column is-12-mobile is-6-tablet is-3-desktop product-item" data-id="p16" data-category="beaute" data-price="65" data-name-fr="Rouge à lèvres" data-name-en="Lipstick" data-name-ar="أحمر شفاه">
+        <article class="product-card">
+            <div class="product-image"><img src="image_ec/rouge_a_levre.png" alt="Rouge à lèvres" loading="lazy"></div>
+            <div class="product-information">
+                <p class="product-category">soin et beauté</p>
+                <h3 class="product-name">Rouge à lèvres</h3>
+                <p class="product-price">65 DT</p>
+                <button type="button" class="button is-primary add-button" data-product-id="p16">Ajouter au panier</button>
+            </div>
+        </article>
+    </div>
+    <div class="column is-12-mobile is-6-tablet is-3-desktop product-item" data-id="p17" data-category="beaute" data-price="48" data-name-fr="Crème hydratante" data-name-en="Moisturizing cream" data-name-ar="كريم مرطب">
+        <article class="product-card">
+            <div class="product-image"><img src="image_ec/creme_hy.png" alt="Crème hydratante" loading="lazy"></div>
+            <div class="product-information">
+                <p class="product-category">soin et beauté</p>
+                <h3 class="product-name">Crème hydratante</h3>
+                <p class="product-price">48 DT</p>
+                <button type="button" class="button is-primary add-button" data-product-id="p17">Ajouter au panier</button>
+            </div>
+        </article>
+    </div>
+    <div class="column is-12-mobile is-6-tablet is-3-desktop product-item" data-id="p18" data-category="beaute" data-price="120" data-name-fr="Parfum" data-name-en="Perfume" data-name-ar="عطر">
+        <article class="product-card">
+            <div class="product-image"><img src="image_ec/parfum.png" alt="Parfum" loading="lazy"></div>
+            <div class="product-information">
+                <p class="product-category">soin et beauté</p>
+                <h3 class="product-name">Parfum</h3>
+                <p class="product-price">120 DT</p>
+                <button type="button" class="button is-primary add-button" data-product-id="p18">Ajouter au panier</button>
+            </div>
+        </article>
+    </div>
+    <div class="column is-12-mobile is-6-tablet is-3-desktop product-item" data-id="p19" data-category="beaute" data-price="75" data-name-fr="Soin du visage" data-name-en="Face care set" data-name-ar="مجموعة العناية بالوجه">
+        <article class="product-card">
+            <div class="product-image"><img src="image_ec/soin_visage.png" alt="Soin du visage" loading="lazy"></div>
+            <div class="product-information">
+                <p class="product-category">soin et beauté</p>
+                <h3 class="product-name">Soin du visage</h3>
+                <p class="product-price">75 DT</p>
+                <button type="button" class="button is-primary add-button" data-product-id="p19">Ajouter au panier</button>
+            </div>
+        </article>
+    </div>
+    <div class="column is-12-mobile is-6-tablet is-3-desktop product-item" data-id="p20" data-category="maison" data-price="160" data-name-fr="Poêle de cuisine" data-name-en="Cooking pan" data-name-ar="مقلاة">
+        <article class="product-card">
+            <div class="product-image"><img src="image_ec/poele.png" alt="Poêle de cuisine" loading="lazy"></div>
+            <div class="product-information">
+                <p class="product-category">cuisine et maison</p>
+                <h3 class="product-name">Poêle de cuisine</h3>
+                <p class="product-price">160 DT</p>
+                <button type="button" class="button is-primary add-button" data-product-id="p20">Ajouter au panier</button>
+            </div>
+        </article>
+    </div>
+    <div class="column is-12-mobile is-6-tablet is-3-desktop product-item" data-id="p21" data-category="maison" data-price="90" data-name-fr="Machine à café" data-name-en="Coffee maker" data-name-ar="آلة صنع القهوة">
+        <article class="product-card">
+            <div class="product-image"><img src="image_ec/cafe.png" alt="Machine à café" loading="lazy"></div>
+            <div class="product-information">
+                <p class="product-category">cuisine et maison</p>
+                <h3 class="product-name">Machine à café</h3>
+                <p class="product-price">90 DT</p>
+                <button type="button" class="button is-primary add-button" data-product-id="p21">Ajouter au panier</button>
+            </div>
+        </article>
+    </div>
+    <div class="column is-12-mobile is-6-tablet is-3-desktop product-item" data-id="p22" data-category="maison" data-price="35" data-name-fr="Lampe LED" data-name-en="LED lamp" data-name-ar="مصباح LED">
+        <article class="product-card">
+            <div class="product-image"><img src="image_ec/lampe.png" alt="Lampe LED" loading="lazy"></div>
+            <div class="product-information">
+                <p class="product-category">cuisine et maison</p>
+                <h3 class="product-name">Lampe LED</h3>
+                <p class="product-price">35 DT</p>
+                <button type="button" class="button is-primary add-button" data-product-id="p22">Ajouter au panier</button>
+            </div>
+        </article>
+    </div>
+    <div class="column is-12-mobile is-6-tablet is-3-desktop product-item" data-id="p23" data-category="maison" data-price="85" data-name-fr="Aspirateur compact" data-name-en="Compact vacuum cleaner" data-name-ar="مكنسة كهربائية صغيرة">
+        <article class="product-card">
+            <div class="product-image"><img src="image_ec/aspirateur.png" alt="Aspirateur compact" loading="lazy"></div>
+            <div class="product-information">
+                <p class="product-category">cuisine et maison</p>
+                <h3 class="product-name">Aspirateur compact</h3>
+                <p class="product-price">85 DT</p>
+                <button type="button" class="button is-primary add-button" data-product-id="p23">Ajouter au panier</button>
+            </div>
+        </article>
+    </div>
+    <div class="column is-12-mobile is-6-tablet is-3-desktop product-item" data-id="p24" data-category="audio" data-price="180" data-name-fr="Casque audio" data-name-en="Headphones" data-name-ar="سماعات رأس">
+        <article class="product-card">
+            <div class="product-image"><img src="image_ec/casque.png" alt="Casque audio" loading="lazy"></div>
+            <div class="product-information">
+                <p class="product-category">audio et accessoires</p>
+                <h3 class="product-name">Casque audio</h3>
+                <p class="product-price">180 DT</p>
+                <button type="button" class="button is-primary add-button" data-product-id="p24">Ajouter au panier</button>
+            </div>
+        </article>
+    </div>
+    <div class="column is-12-mobile is-6-tablet is-3-desktop product-item" data-id="p25" data-category="audio" data-price="90" data-name-fr="Écouteurs sans fil" data-name-en="Wireless earbuds" data-name-ar="سماعات لاسلكية">
+        <article class="product-card">
+            <div class="product-image"><img src="image_ec/ecouteur.png" alt="Écouteurs sans fil" loading="lazy"></div>
+            <div class="product-information">
+                <p class="product-category">audio et accessoires</p>
+                <h3 class="product-name">Écouteurs sans fil</h3>
+                <p class="product-price">90 DT</p>
+                <button type="button" class="button is-primary add-button" data-product-id="p25">Ajouter au panier</button>
+            </div>
+        </article>
+    </div>
+    <div class="column is-12-mobile is-6-tablet is-3-desktop product-item" data-id="p26" data-category="audio" data-price="150" data-name-fr="Enceinte Bluetooth" data-name-en="Bluetooth speaker" data-name-ar="مكبر صوت بلوتوث">
+        <article class="product-card">
+            <div class="product-image"><img src="image_ec/bluetooth.png" alt="Enceinte Bluetooth" loading="lazy"></div>
+            <div class="product-information">
+                <p class="product-category">audio et accessoires</p>
+                <h3 class="product-name">Enceinte Bluetooth</h3>
+                <p class="product-price">150 DT</p>
+                <button type="button" class="button is-primary add-button" data-product-id="p26">Ajouter au panier</button>
+            </div>
+        </article>
+    </div>
+    <div class="column is-12-mobile is-6-tablet is-3-desktop product-item" data-id="p27" data-category="audio" data-price="75" data-name-fr="Microphone USB" data-name-en="USB microphone" data-name-ar="ميكروفون USB">
+        <article class="product-card">
+            <div class="product-image"><img src="image_ec/microphone.png" alt="Microphone USB" loading="lazy"></div>
+            <div class="product-information">
+                <p class="product-category">audio et accessoires</p>
+                <h3 class="product-name">Microphone USB</h3>
+                <p class="product-price">75 DT</p>
+                <button type="button" class="button is-primary add-button" data-product-id="p27">Ajouter au panier</button>
+            </div>
+        </article>
+    </div>
+    <div class="column is-12-mobile is-6-tablet is-3-desktop product-item" data-id="p28" data-category="sport" data-price="45" data-name-fr="Ballon de football" data-name-en="Football" data-name-ar="كرة قدم">
+        <article class="product-card">
+            <div class="product-image"><img src="image_ec/ballon.png" alt="Ballon de football" loading="lazy"></div>
+            <div class="product-information">
+                <p class="product-category">sport</p>
+                <h3 class="product-name">Ballon de football</h3>
+                <p class="product-price">45 DT</p>
+                <button type="button" class="button is-primary add-button" data-product-id="p28">Ajouter au panier</button>
+            </div>
+        </article>
+    </div>
+    <div class="column is-12-mobile is-6-tablet is-3-desktop product-item" data-id="p29" data-category="sport" data-price="85" data-name-fr="Haltères" data-name-en="Dumbbells" data-name-ar="أوزان رياضية">
+        <article class="product-card">
+            <div class="product-image"><img src="image_ec/halters.png" alt="Haltères" loading="lazy"></div>
+            <div class="product-information">
+                <p class="product-category">sport</p>
+                <h3 class="product-name">Haltères</h3>
+                <p class="product-price">85 DT</p>
+                <button type="button" class="button is-primary add-button" data-product-id="p29">Ajouter au panier</button>
+            </div>
+        </article>
+    </div>
+    <div class="column is-12-mobile is-6-tablet is-3-desktop product-item" data-id="p30" data-category="sport" data-price="120" data-name-fr="Accessoires vélo" data-name-en="Bicycle accessories" data-name-ar="إكسسوارات الدراجة">
+        <article class="product-card">
+            <div class="product-image"><img src="image_ec/velo.png" alt="Accessoires vélo" loading="lazy"></div>
+            <div class="product-information">
+                <p class="product-category">sport</p>
+                <h3 class="product-name">Accessoires vélo</h3>
+                <p class="product-price">120 DT</p>
+                <button type="button" class="button is-primary add-button" data-product-id="p30">Ajouter au panier</button>
+            </div>
+        </article>
+    </div>
+    <div class="column is-12-mobile is-6-tablet is-3-desktop product-item" data-id="p31" data-category="sport" data-price="60" data-name-fr="Tapis de yoga" data-name-en="Yoga mat" data-name-ar="بساط اليوغا">
+        <article class="product-card">
+            <div class="product-image"><img src="image_ec/tapis.png" alt="Tapis de yoga" loading="lazy"></div>
+            <div class="product-information">
+                <p class="product-category">sport</p>
+                <h3 class="product-name">Tapis de yoga</h3>
+                <p class="product-price">60 DT</p>
+                <button type="button" class="button is-primary add-button" data-product-id="p31">Ajouter au panier</button>
+            </div>
+        </article>
+    </div>
+    <div class="column is-12-mobile is-6-tablet is-3-desktop product-item" data-id="p32" data-category="jouets" data-price="55" data-name-fr="Peluche douce" data-name-en="Soft teddy bear" data-name-ar="دمية محشوة">
+        <article class="product-card">
+            <div class="product-image"><img src="image_ec/peluche.png" alt="Peluche douce" loading="lazy"></div>
+            <div class="product-information">
+                <p class="product-category">jouets et enfants</p>
+                <h3 class="product-name">Peluche douce</h3>
+                <p class="product-price">55 DT</p>
+                <button type="button" class="button is-primary add-button" data-product-id="p32">Ajouter au panier</button>
+            </div>
+        </article>
+    </div>
+    <div class="column is-12-mobile is-6-tablet is-3-desktop product-item" data-id="p33" data-category="jouets" data-price="40" data-name-fr="Puzzle éducatif" data-name-en="Educational puzzle" data-name-ar="لغز تعليمي">
+        <article class="product-card">
+            <div class="product-image"><img src="image_ec/puzzle.png" alt="Puzzle éducatif" loading="lazy"></div>
+            <div class="product-information">
+                <p class="product-category">jouets et enfants</p>
+                <h3 class="product-name">Puzzle éducatif</h3>
+                <p class="product-price">40 DT</p>
+                <button type="button" class="button is-primary add-button" data-product-id="p33">Ajouter au panier</button>
+            </div>
+        </article>
+    </div>
+    <div class="column is-12-mobile is-6-tablet is-3-desktop product-item" data-id="p34" data-category="jouets" data-price="35" data-name-fr="Voiture miniature" data-name-en="Toy car" data-name-ar="سيارة لعبة">
+        <article class="product-card">
+            <div class="product-image"><img src="image_ec/voiture.png" alt="Voiture miniature" loading="lazy"></div>
+            <div class="product-information">
+                <p class="product-category">jouets et enfants</p>
+                <h3 class="product-name">Voiture miniature</h3>
+                <p class="product-price">35 DT</p>
+                <button type="button" class="button is-primary add-button" data-product-id="p34">Ajouter au panier</button>
+            </div>
+        </article>
+    </div>
+    <div class="column is-12-mobile is-6-tablet is-3-desktop product-item" data-id="p35" data-category="bijoux" data-price="220" data-name-fr="Montre élégante" data-name-en="Elegant watch" data-name-ar="ساعة أنيقة">
+        <article class="product-card">
+            <div class="product-image"><img src="image_ec/montre.png" alt="Montre élégante" loading="lazy"></div>
+            <div class="product-information">
+                <p class="product-category">montre et bijoux</p>
+                <h3 class="product-name">Montre élégante</h3>
+                <p class="product-price">220 DT</p>
+                <button type="button" class="button is-primary add-button" data-product-id="p35">Ajouter au panier</button>
+            </div>
+        </article>
+    </div>
+    <div class="column is-12-mobile is-6-tablet is-3-desktop product-item" data-id="p36" data-category="bijoux" data-price="95" data-name-fr="Bague fantaisie" data-name-en="Fashion ring" data-name-ar="خاتم زينة">
+        <article class="product-card">
+            <div class="product-image"><img src="image_ec/bague.png" alt="Bague fantaisie" loading="lazy"></div>
+            <div class="product-information">
+                <p class="product-category">montre et bijoux</p>
+                <h3 class="product-name">Bague fantaisie</h3>
+                <p class="product-price">95 DT</p>
+                <button type="button" class="button is-primary add-button" data-product-id="p36">Ajouter au panier</button>
+            </div>
+        </article>
+    </div>
+    <div class="column is-12-mobile is-6-tablet is-3-desktop product-item" data-id="p37" data-category="bijoux" data-price="70" data-name-fr="Lunettes de soleil" data-name-en="Sunglasses" data-name-ar="نظارات شمسية">
+        <article class="product-card">
+            <div class="product-image"><img src="image_ec/lunette.png" alt="Lunettes de soleil" loading="lazy"></div>
+            <div class="product-information">
+                <p class="product-category">montre et bijoux</p>
+                <h3 class="product-name">Lunettes de soleil</h3>
+                <p class="product-price">70 DT</p>
+                <button type="button" class="button is-primary add-button" data-product-id="p37">Ajouter au panier</button>
+            </div>
+        </article>
+    </div>
+    <div class="column is-12-mobile is-6-tablet is-3-desktop product-item" data-id="p38" data-category="livres" data-price="35" data-name-fr="Livre de développement personnel" data-name-en="Self-development book" data-name-ar="كتاب تنمية ذاتية">
+        <article class="product-card">
+            <div class="product-image"><img src="image_ec/livres.png" alt="Livre de développement personnel" loading="lazy"></div>
+            <div class="product-information">
+                <p class="product-category">livres et journitures</p>
+                <h3 class="product-name">Livre de développement personnel</h3>
+                <p class="product-price">35 DT</p>
+                <button type="button" class="button is-primary add-button" data-product-id="p38">Ajouter au panier</button>
+            </div>
+        </article>
+    </div>
+    <div class="column is-12-mobile is-6-tablet is-3-desktop product-item" data-id="p39" data-category="livres" data-price="18" data-name-fr="Carnet de notes" data-name-en="Notebook" data-name-ar="دفتر ملاحظات">
+        <article class="product-card">
+            <div class="product-image"><img src="image_ec/carnet.png" alt="Carnet de notes" loading="lazy"></div>
+            <div class="product-information">
+                <p class="product-category">livres et journitures</p>
+                <h3 class="product-name">Carnet de notes</h3>
+                <p class="product-price">18 DT</p>
+                <button type="button" class="button is-primary add-button" data-product-id="p39">Ajouter au panier</button>
+            </div>
+        </article>
+    </div>
+    <div class="column is-12-mobile is-6-tablet is-3-desktop product-item" data-id="p40" data-category="livres" data-price="12" data-name-fr="Kit de stylos" data-name-en="Pen set" data-name-ar="مجموعة أقلام">
+        <article class="product-card">
+            <div class="product-image"><img src="image_ec/kit_stylo.png" alt="Kit de stylos" loading="lazy"></div>
+            <div class="product-information">
+                <p class="product-category">livres et journitures</p>
+                <h3 class="product-name">Kit de stylos</h3>
+                <p class="product-price">12 DT</p>
+                <button type="button" class="button is-primary add-button" data-product-id="p40">Ajouter au panier</button>
+            </div>
+        </article>
+    </div>
+    <div class="column is-12-mobile is-6-tablet is-3-desktop product-item" data-id="p41" data-category="beaute" data-price="30" data-name-fr="Lait pour le corps" data-name-en="Body lotion" data-name-ar="حليب الجسم">
+        <article class="product-card">
+            <div class="product-image"><img src="image_ec/lait-du-corp.png" alt="Lait pour le corps" loading="lazy"></div>
+            <div class="product-information">
+                <p class="product-category">soin et beauté</p>
+                <h3 class="product-name">Lait pour le corps</h3>
+                <p class="product-price">30 DT</p>
+                <button type="button" class="button is-primary add-button" data-product-id="p41">Ajouter au panier</button>
+            </div>
+        </article>
+    </div>
+    <div class="column is-12-mobile is-6-tablet is-3-desktop product-item" data-id="p42" data-category="bijoux" data-price="85" data-name-fr="Collier" data-name-en="Necklace" data-name-ar="قلادة">
+        <article class="product-card">
+            <div class="product-image"><img src="image_ec/collier.png" alt="Collier" loading="lazy"></div>
+            <div class="product-information">
+                <p class="product-category">montre et bijoux</p>
+                <h3 class="product-name">Collier</h3>
+                <p class="product-price">85 DT</p>
+                <button type="button" class="button is-primary add-button" data-product-id="p42">Ajouter au panier</button>
+            </div>
+        </article>
+    </div>
+    <div class="column is-12-mobile is-6-tablet is-3-desktop product-item" data-id="p43" data-category="maison" data-price="25" data-name-fr="Balai de nettoyage" data-name-en="Cleaning broom" data-name-ar="مكنسة تنظيف">
+        <article class="product-card">
+            <div class="product-image"><img src="image_ec/ballet-netoyage.png" alt="Balai de nettoyage" loading="lazy"></div>
+            <div class="product-information">
+                <p class="product-category">cuisine et maison</p>
+                <h3 class="product-name">Balai de nettoyage</h3>
+                <p class="product-price">25 DT</p>
+                <button type="button" class="button is-primary add-button" data-product-id="p43">Ajouter au panier</button>
+            </div>
+        </article>
+    </div>
+    <div class="column is-12-mobile is-6-tablet is-3-desktop product-item" data-id="p44" data-category="vetements" data-price="130" data-name-fr="Robe" data-name-en="Dress" data-name-ar="فستان">
+        <article class="product-card">
+            <div class="product-image"><img src="image_ec/robe.png" alt="Robe" loading="lazy"></div>
+            <div class="product-information">
+                <p class="product-category">vêtements et chaussures</p>
+                <h3 class="product-name">Robe</h3>
+                <p class="product-price">130 DT</p>
+                <button type="button" class="button is-primary add-button" data-product-id="p44">Ajouter au panier</button>
+            </div>
+        </article>
+    </div>
+    <div class="column is-12-mobile is-6-tablet is-3-desktop product-item" data-id="p45" data-category="jouets" data-price="75" data-name-fr="Jeu de construction" data-name-en="Building blocks" data-name-ar="لعبة تركيب">
+        <article class="product-card">
+            <div class="product-image"><img src="image_ec/construction.png" alt="Jeu de construction" loading="lazy"></div>
+            <div class="product-information">
+                <p class="product-category">jouets et enfants</p>
+                <h3 class="product-name">Jeu de construction</h3>
+                <p class="product-price">75 DT</p>
+                <button type="button" class="button is-primary add-button" data-product-id="p45">Ajouter au panier</button>
+            </div>
+        </article>
+    </div>
+    <div class="column is-12-mobile is-6-tablet is-3-desktop product-item" data-id="p46" data-category="vetements" data-price="110" data-name-fr="Talons" data-name-en="High heels" data-name-ar="حذاء بكعب">
+        <article class="product-card">
+            <div class="product-image"><img src="image_ec/talon.png" alt="Talons" loading="lazy"></div>
+            <div class="product-information">
+                <p class="product-category">vêtements et chaussures</p>
+                <h3 class="product-name">Talons</h3>
+                <p class="product-price">110 DT</p>
+                <button type="button" class="button is-primary add-button" data-product-id="p46">Ajouter au panier</button>
+            </div>
+        </article>
+    </div>
+    <div class="column is-12-mobile is-6-tablet is-3-desktop product-item" data-id="p47" data-category="vetements" data-price="210" data-name-fr="Tailleur femme" data-name-en="Women’s suit" data-name-ar="بدلة نسائية">
+        <article class="product-card">
+            <div class="product-image"><img src="image_ec/tailleur femme.png" alt="Tailleur femme" loading="lazy"></div>
+            <div class="product-information">
+                <p class="product-category">vmetement et chaussures</p>
+                <h3 class="product-name">Tailleur femme</h3>
+                <p class="product-price">210 DT</p>
+                <button type="button" class="button is-primary add-button" data-product-id="p47">Ajouter au panier</button>
+            </div>
+        </article>
+    </div>
+    <div class="column is-12-mobile is-6-tablet is-3-desktop product-item" data-id="p48" data-category="livres" data-price="20" data-name-fr="Crayons de couleur" data-name-en="Colored pencils" data-name-ar="أقلام تلوين">
+        <article class="product-card">
+            <div class="product-image"><img src="image_ec/crayon_de_couleur.png" alt="Crayons de couleur" loading="lazy"></div>
+            <div class="product-information">
+                <p class="product-category">jouets et enfants</p>
+                <h3 class="product-name">Crayons de couleur</h3>
+                <p class="product-price">20 DT</p>
+                <button type="button" class="button is-primary add-button" data-product-id="p48">Ajouter au panier</button>
+            </div>
+        </article>
+    </div>
+    <div class="column is-12-mobile is-6-tablet is-3-desktop product-item" data-id="p49" data-category="vetements" data-price="100" data-name-fr="Chaussures responsables" data-name-en="Responsible shoes" data-name-ar="أحذية مسؤولة">
+        <article class="product-card">
+            <div class="product-image"><img src="image_ec/chaus-responsable.png" alt="Chaussures responsables" loading="lazy"></div>
+            <div class="product-information">
+                <p class="product-category">vêtements et chaussures</p>
+                <h3 class="product-name">Chaussures responsables</h3>
+                <p class="product-price">100 DT</p>
+                <button type="button" class="button is-primary add-button" data-product-id="p49">Ajouter au panier</button>
+            </div>
+        </article>
+    </div>
+</div>
+<p id="no-products" hidden>Aucun produit trouvé.</p>
+        </section>
+
+        <!-- PANIER -->
+        <section class="container cart-section" id="panier">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-kicker" id="cart-kicker">VOTRE SÉLECTION</span>
+                    <h2 id="cart-title">Mon panier</h2>
+                </div>
+            </div>
+
+            <div class="cart-layout">
+
+                <div class="cart-box">
+                    <div id="cart-items">
+                        Votre panier est actuellement vide.
+                    </div>
+                </div>
+
+                <div class="cart-summary">
+                    <h3 id="summary-title">Résumé de la commande</h3>
+
+                    <div class="summary-line">
+                        <span id="subtotal-label">Sous-total</span>
+                        <strong id="cart-subtotal">0 DT</strong>
+                    </div>
+
+                    <div class="summary-line">
+                        <span id="delivery-label">Livraison</span>
+                        <strong id="delivery-price">À définir</strong>
+                    </div>
+
+                    <hr>
+
+                    <div class="summary-line total-line">
+                        <span id="total-label">Total</span>
+                        <strong id="cart-total">0 DT</strong>
+                    </div>
+
+                    <button class="button checkout-button" id="go-checkout" type="button">
+                        Passer la commande
+                    </button>
+
+                    <button class="button clear-button" id="clear-cart" type="button">
+                        Vider le panier
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- FORMULAIRE DE COMMANDE -->
+        <section class="container checkout-section" id="commande">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-kicker" id="checkout-kicker">DERNIÈRE ÉTAPE</span>
+                    <h2 id="checkout-title">Finaliser ma commande</h2>
+                    <p id="checkout-description">
+                        Remplissez vos informations pour votre commande.
+                    </p>
+                </div>
+            </div>
+
+            <form id="checkout-form" class="checkout-form">
+
+                <div class="columns is-multiline">
+
+                    <div class="column is-6">
+                        <label class="label" for="customer-name" id="name-label">
+                            Nom 
+                        </label>
+                        <input class="input" type="text" id="customer-name" required>
+                    </div>
+
+                    <div class="column is-6">
+                        <label class="label" for="customer-email" id="email-label">
+                            Adresse e-mail
+                        </label>
+                        <input class="input" type="email" id="customer-email" required>
+                    </div>
+
+                    <div class="column is-6">
+                        <label class="label" for="customer-phone" id="phone-label">
+                            Téléphone
+                        </label>
+                        <input class="input" type="tel" id="customer-phone" required>
+                    </div>
+
+                    <div class="column is-6">
+                        <label class="label" for="customer-address" id="address-label">
+                            Adresse de livraison
+                        </label>
+                        <input class="input" type="text" id="customer-address" required>
+                    </div>
+
+                    <div class="column is-12">
+                        <label class="label" for="payment-method" id="payment-label">
+                            Mode de paiement
+                        </label>
+
+                        <div class="select is-fullwidth">
+                            <select id="payment-method" required>
+                                <option value="">Choisir un mode de paiement</option>
+                                <option value="cash">Paiement à la livraison</option>
+                                <option value="card">Carte bancaire (simulation)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="button checkout-button">
+                    <span id="confirm-order">Confirmer la commande</span>
+                </button>
+
+                <p id="order-message" aria-live="polite"></p>
+
+            </form>
+        </section>
+
+    </main>
+
+    <!-- PIED DE PAGE -->
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <div>
+                <strong>BNBM E-Commerce</strong>
+                <p id="footer-description">
+                    Votre boutique en ligne.
+                </p>
+            </div>
+
+            <p>© 2026 BNBM E-Commerce</p>
+            
+            <a href="index.html">Retour a mon  PORTFOLIO </a>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
