@@ -1,1277 +1,420 @@
-/* =====================================================
-   BNBM E-COMMERCE
-   Langues, recherche, filtres, panier et commandes
-   Les produits sont écrits directement dans boutique.html
-===================================================== */
-
-/* 1. LANGUES */
-
-const translations = {
-    fr: {
-        search: "Rechercher un produit...",
-        all: "Toutes les catégories",
-        categories: "Catégorie",
-        reset: "Réinitialiser",
-        noProducts: "Aucun produit trouvé.",
-        add: "Ajouter au panier",
-        added: "Ajouté !",
-        remove: "Supprimer",
-        empty: "Votre panier est actuellement vide.",
-        cart: "Panier",
-        summary: "Résumé de la commande",
-        subtotal: "Sous-total",
-        delivery: "Livraison",
-        deliveryValue: "À définir",
-        total: "Total",
-        checkout: "Passer la commande",
-        clear: "Vider le panier",
-        quantity: "Quantité",
-
-        heroTag: "BIENVENUE CHEZ BNBM",
-        heroTitle: "Tout ce que vous aimez, au même endroit.",
-        heroDescription: "Découvrez nos produits et profitez de nos offres.",
-        heroButton: "Découvrir la boutique",
-
-        deliveryTitle: "Livraison",
-        deliveryText: "Simple et pratique",
-        paymentTitle: "Paiement",
-        paymentText: "Options de paiement",
-        qualityTitle: "Qualité",
-        qualityText: "Des produits variés",
-
-        shopKicker: "NOTRE SÉLECTION",
-        shopTitle: "Découvrez nos produits",
-        shopDescription: "Des produits pour tous les besoins et tous les budgets.",
-
-        cartKicker: "VOTRE SÉLECTION",
-        cartTitle: "Mon panier",
-
-        checkoutKicker: "DERNIÈRE ÉTAPE",
-        checkoutTitle: "Finaliser ma commande",
-        checkoutDescription: "Remplissez vos informations pour simuler votre commande.",
-
-        name: "Nom complet",
-        email: "Adresse e-mail",
-        phone: "Téléphone",
-        address: "Adresse de livraison",
-        payment: "Mode de paiement",
-        choosePayment: "Choisir un mode de paiement",
-        cash: "Paiement à la livraison",
-        card: "Carte bancaire (simulation)",
-        confirm: "Confirmer la commande",
-
-        footer: "Votre boutique en ligne, simplement.",
-        orders: "Mes commandes",
-        allProducts: "☰ Tous les produits",
-        product: "produits",
-
-        emptyError: "Votre panier est vide. Ajoutez des produits avant de commander.",
-        formError: "Veuillez remplir tous les champs du formulaire.",
-        success: "Félicitations",
-        successEnd: "Votre commande a été validée avec succès.",
-        paymentMode: "Mode de paiement",
-        cashName: "Paiement à la livraison",
-        cardName: "Carte bancaire (simulation)",
-        language: "Langue",
-        searchButton: "Rechercher",
-        badge: "OFFRE",
-
-        navCategories: [
-            "Informatique",
-            "Téléphones",
-            "Vêtements",
-            "Maison",
-            "Beauté",
-            "Sport"
-        ],
-
-        categoriesNames: {
-            informatique: "Informatique",
-            telephones: "Téléphones et tablettes",
-            vetements: "Vêtements et chaussures",
-            beaute: "Beauté et soins",
-            maison: "Maison et cuisine",
-            audio: "Audio et accessoires",
-            sport: "Sport",
-            jouets: "Jouets et enfants",
-            bijoux: "Montres et bijoux",
-            livres: "Livres et fournitures"
-        }
-    },
-
-    en: {
-        search: "Search for a product...",
-        all: "All categories",
-        categories: "Category",
-        reset: "Reset",
-        noProducts: "No products found.",
-        add: "Add to cart",
-        added: "Added!",
-        remove: "Remove",
-        empty: "Your cart is currently empty.",
-        cart: "Cart",
-        summary: "Order summary",
-        subtotal: "Subtotal",
-        delivery: "Delivery",
-        deliveryValue: "To be determined",
-        total: "Total",
-        checkout: "Proceed to checkout",
-        clear: "Empty cart",
-        quantity: "Quantity",
-
-        heroTag: "WELCOME TO BNBM",
-        heroTitle: "Everything you love, all in one place.",
-        heroDescription: "Discover our products and enjoy our offers.",
-        heroButton: "Discover the store",
-
-        deliveryTitle: "Delivery",
-        deliveryText: "Simple and convenient",
-        paymentTitle: "Payment",
-        paymentText: "Payment options",
-        qualityTitle: "Quality",
-        qualityText: "A wide range of products",
-
-        shopKicker: "OUR SELECTION",
-        shopTitle: "Discover our products",
-        shopDescription: "Products for every need and budget.",
-
-        cartKicker: "YOUR SELECTION",
-        cartTitle: "My cart",
-
-        checkoutKicker: "LAST STEP",
-        checkoutTitle: "Complete my order",
-        checkoutDescription: "Fill in your details to simulate your order.",
-
-        name: "Full name",
-        email: "Email address",
-        phone: "Phone number",
-        address: "Delivery address",
-        payment: "Payment method",
-        choosePayment: "Choose a payment method",
-        cash: "Cash on delivery",
-        card: "Bank card (simulation)",
-        confirm: "Confirm order",
-
-        footer: "Your online store, made simple.",
-        orders: "My orders",
-        allProducts: "☰ All products",
-        product: "products",
-
-        emptyError: "Your cart is empty. Add products before ordering.",
-        formError: "Please fill in all form fields.",
-        success: "Congratulations",
-        successEnd: "Your order has been successfully validated.",
-        paymentMode: "Payment method",
-        cashName: "Cash on delivery",
-        cardName: "Bank card (simulation)",
-        language: "Language",
-        searchButton: "Search",
-        badge: "DEAL",
-
-        navCategories: [
-            "Computers",
-            "Phones",
-            "Clothing",
-            "Home",
-            "Beauty",
-            "Sports"
-        ],
-
-        categoriesNames: {
-            informatique: "Computers and IT",
-            telephones: "Phones and tablets",
-            vetements: "Clothing and shoes",
-            beaute: "Beauty and skincare",
-            maison: "Home and kitchen",
-            audio: "Audio and accessories",
-            sport: "Sports",
-            jouets: "Toys and children",
-            bijoux: "Watches and jewelry",
-            livres: "Books and stationery"
-        }
-    },
-
-    ar: {
-        search: "ابحث عن منتج...",
-        all: "جميع الفئات",
-        categories: "الفئة",
-        reset: "إعادة ضبط",
-        noProducts: "لم يتم العثور على منتجات.",
-        add: "أضف إلى السلة",
-        added: "تمت الإضافة!",
-        remove: "حذف",
-        empty: "سلة التسوق فارغة حالياً.",
-        cart: "السلة",
-        summary: "ملخص الطلب",
-        subtotal: "المجموع الفرعي",
-        delivery: "التوصيل",
-        deliveryValue: "يحدد لاحقاً",
-        total: "المجموع",
-        checkout: "إتمام الطلب",
-        clear: "إفراغ السلة",
-        quantity: "الكمية",
-
-        heroTag: "مرحباً بكم في BNBM",
-        heroTitle: "كل ما تحبونه في مكان واحد.",
-        heroDescription: "اكتشفوا منتجاتنا واستفيدوا من عروضنا.",
-        heroButton: "اكتشف المتجر",
-
-        deliveryTitle: "التوصيل",
-        deliveryText: "سهل ومريح",
-        paymentTitle: "الدفع",
-        paymentText: "خيارات الدفع",
-        qualityTitle: "الجودة",
-        qualityText: "منتجات متنوعة",
-
-        shopKicker: "اختياراتنا",
-        shopTitle: "اكتشفوا منتجاتنا",
-        shopDescription: "منتجات تناسب جميع الاحتياجات والميزانيات.",
-
-        cartKicker: "اختياراتكم",
-        cartTitle: "سلة التسوق",
-
-        checkoutKicker: "الخطوة الأخيرة",
-        checkoutTitle: "إتمام الطلب",
-        checkoutDescription: "املأوا معلوماتكم لمحاكاة الطلب.",
-
-        name: "الاسم الكامل",
-        email: "البريد الإلكتروني",
-        phone: "رقم الهاتف",
-        address: "عنوان التوصيل",
-        payment: "طريقة الدفع",
-        choosePayment: "اختر طريقة الدفع",
-        cash: "الدفع عند الاستلام",
-        card: "بطاقة بنكية (محاكاة)",
-        confirm: "تأكيد الطلب",
-
-        footer: "متجركم الإلكتروني بكل سهولة.",
-        orders: "طلباتي",
-        allProducts: "☰ جميع المنتجات",
-        product: "منتج",
-
-        emptyError: "سلة التسوق فارغة. أضف منتجات قبل الطلب.",
-        formError: "يرجى ملء جميع حقول النموذج.",
-        success: "تهانينا",
-        successEnd: "تم تأكيد طلبكم بنجاح.",
-        paymentMode: "طريقة الدفع",
-        cashName: "الدفع عند الاستلام",
-        cardName: "بطاقة بنكية (محاكاة)",
-        language: "اللغة",
-        searchButton: "بحث",
-        badge: "عرض",
-
-        navCategories: [
-            "الحواسيب",
-            "الهواتف",
-            "الملابس",
-            "المنزل",
-            "الجمال",
-            "الرياضة"
-        ],
-
-        categoriesNames: {
-            informatique: "الحواسيب والإعلامية",
-            telephones: "الهواتف والأجهزة اللوحية",
-            vetements: "الملابس والأحذية",
-            beaute: "الجمال والعناية",
-            maison: "المنزل والمطبخ",
-            audio: "الصوتيات والإكسسوارات",
-            sport: "الرياضة",
-            jouets: "الألعاب والأطفال",
-            bijoux: "الساعات والمجوهرات",
-            livres: "الكتب واللوازم المكتبية"
-        }
-    }
+const quizQuestions = {
+    facile: [
+        { theme: "Informatique", question: "Que signifie CPU ?", answers: ["Central Processing Unit", "Computer Personal Unit", "Central Program Utility", "Control Processing User"], correct: 0 },
+        { theme: "Géographie", question: "Quelle est la capitale de la France ?", answers: ["Lyon", "Paris", "Marseille", "Nice"], correct: 1 },
+        { theme: "Sciences", question: "Combien de pattes possède une araignée ?", answers: ["4", "6", "8", "10"], correct: 2 },
+        { theme: "Mathématiques", question: "Combien font 8 × 7 ?", answers: ["48", "54", "56", "64"], correct: 2 },
+        { theme: "Histoire", question: "En quelle année a commencé la Seconde Guerre mondiale ?", answers: ["1914", "1939", "1945", "1950"], correct: 1 },
+        { theme: "Informatique", question: "Quel périphérique permet de saisir du texte ?", answers: ["Écran", "Clavier", "Imprimante", "Haut-parleur"], correct: 1 },
+        { theme: "Sciences", question: "Quelle planète est appelée planète rouge ?", answers: ["Vénus", "Mars", "Jupiter", "Saturne"], correct: 1 },
+        { theme: "Géographie", question: "Quel est le plus grand océan du monde ?", answers: ["Atlantique", "Indien", "Pacifique", "Arctique"], correct: 2 },
+        { theme: "Mathématiques", question: "Combien font 100 ÷ 10 ?", answers: ["5", "10", "20", "50"], correct: 1 },
+        { theme: "Culture générale", question: "Combien y a-t-il de jours dans une semaine ?", answers: ["5", "6", "7", "8"], correct: 2 },
+        { theme: "Informatique", question: "Que signifie HTML ?", answers: ["HyperText Markup Language", "HighText Machine Language", "Home Tool Markup Language", "Hyper Transfer Main Link"], correct: 0 },
+        { theme: "Sciences", question: "Quel gaz les humains respirent-ils pour vivre ?", answers: ["Azote", "Oxygène", "Hydrogène", "Hélium"], correct: 1 },
+        { theme: "Littérature", question: "Qui a écrit Les Misérables ?", answers: ["Victor Hugo", "Molière", "Voltaire", "Racine"], correct: 0 },
+        { theme: "Géographie", question: "Quel est le plus grand continent ?", answers: ["Afrique", "Europe", "Asie", "Amérique"], correct: 2 },
+        { theme: "Mathématiques", question: "Combien font 12 + 15 ?", answers: ["25", "26", "27", "28"], correct: 2 },
+        { theme: "Informatique", question: "Quel appareil permet de déplacer le curseur ?", answers: ["Clavier", "Souris", "Imprimante", "Scanner"], correct: 1 },
+        { theme: "Sciences", question: "À quelle température l’eau bout-elle au niveau de la mer ?", answers: ["50°C", "75°C", "100°C", "150°C"], correct: 2 },
+        { theme: "Culture générale", question: "Combien de couleurs compte traditionnellement l’arc-en-ciel ?", answers: ["5", "6", "7", "8"], correct: 2 },
+        { theme: "Histoire", question: "Quel monument se trouve à Paris ?", answers: ["Colisée", "Tour Eiffel", "Pyramides de Gizeh", "Taj Mahal"], correct: 1 },
+        { theme: "Sport", question: "Combien de joueurs une équipe de football compte-t-elle sur le terrain ?", answers: ["9", "10", "11", "12"], correct: 2 }
+    ],
+    moyen: [
+        { theme: "Informatique", question: "Quel langage est principalement utilisé pour créer des pages web dynamiques côté serveur ?", answers: ["HTML", "PHP", "CSS", "XML"], correct: 1 },
+        { theme: "Réseaux", question: "Que signifie IP ?", answers: ["Internet Protocol", "Internal Program", "Information Process", "Internet Program"], correct: 0 },
+        { theme: "Mathématiques", question: "Combien vaut la racine carrée de 144 ?", answers: ["10", "11", "12", "14"], correct: 2 },
+        { theme: "Histoire", question: "En quelle année la Tunisie a-t-elle obtenu son indépendance ?", answers: ["1952", "1956", "1960", "1964"], correct: 1 },
+        { theme: "Sciences", question: "Quel organe pompe le sang dans le corps humain ?", answers: ["Poumon", "Cœur", "Foie", "Rein"], correct: 1 },
+        { theme: "Informatique", question: "Quel langage permet de structurer une page web ?", answers: ["HTML", "PHP", "SQL", "Python"], correct: 0 },
+        { theme: "Réseaux", question: "Quel équipement permet de relier plusieurs réseaux ?", answers: ["Clavier", "Routeur", "Écran", "Scanner"], correct: 1 },
+        { theme: "Mathématiques", question: "Combien vaut 15 % de 200 ?", answers: ["15", "20", "30", "40"], correct: 2 },
+        { theme: "Littérature", question: "Qui a écrit Le Petit Prince ?", answers: ["Antoine de Saint-Exupéry", "Albert Camus", "Victor Hugo", "Jules Verne"], correct: 0 },
+        { theme: "Géographie", question: "Quelle est la capitale du Canada ?", answers: ["Toronto", "Vancouver", "Ottawa", "Montréal"], correct: 2 },
+        { theme: "Informatique", question: "Que signifie SQL ?", answers: ["Structured Query Language", "Simple Question Language", "System Quick Link", "Standard Quality Logic"], correct: 0 },
+        { theme: "Sciences", question: "Quel est le symbole chimique de l’or ?", answers: ["Ag", "Au", "Fe", "Cu"], correct: 1 },
+        { theme: "Histoire", question: "En quelle année le mur de Berlin est-il tombé ?", answers: ["1985", "1987", "1989", "1991"], correct: 2 },
+        { theme: "Réseaux", question: "Quel protocole est principalement utilisé pour consulter des pages web sécurisées ?", answers: ["FTP", "HTTPS", "SMTP", "POP3"], correct: 1 },
+        { theme: "Mathématiques", question: "Combien vaut 2 puissance 5 ?", answers: ["16", "24", "32", "64"], correct: 2 },
+        { theme: "Culture générale", question: "Quelle organisation a été créée en 1945 pour favoriser la paix internationale ?", answers: ["OTAN", "ONU", "UE", "OPEP"], correct: 1 },
+        { theme: "Informatique", question: "Quel logiciel est un système de gestion de bases de données relationnelles ?", answers: ["MySQL", "Photoshop", "PowerPoint", "Paint"], correct: 0 },
+        { theme: "Sciences", question: "Quelle est la formule chimique de l’eau ?", answers: ["CO2", "H2O", "O2", "NaCl"], correct: 1 },
+        { theme: "Emploi", question: "Que signifie CV dans le contexte professionnel ?", answers: ["Compte vérifié", "Curriculum Vitae", "Contrat variable", "Code virtuel"], correct: 1 },
+        { theme: "Géographie", question: "Quel pays possède la ville de Marrakech ?", answers: ["Tunisie", "Algérie", "Maroc", "Égypte"], correct: 2 }
+    ],
+    difficile: [
+        { theme: "Informatique", question: "Quelle structure de données fonctionne selon le principe FIFO ?", answers: ["Pile", "File", "Arbre", "Graphe"], correct: 1 },
+        { theme: "Réseaux", question: "Combien de couches comporte le modèle OSI ?", answers: ["4", "5", "7", "8"], correct: 2 },
+        { theme: "Informatique", question: "Quelle est la complexité moyenne d’une recherche dichotomique ?", answers: ["O(n)", "O(log n)", "O(n²)", "O(1)"], correct: 1 },
+        { theme: "Mathématiques", question: "Quelle est la dérivée de x² ?", answers: ["x", "2x", "x²", "2"], correct: 1 },
+        { theme: "Bases de données", question: "Que signifie ACID en bases de données ?", answers: ["Atomicité, Cohérence, Isolation, Durabilité", "Analyse, Contrôle, Identification, Données", "Accès, Création, Information, Développement", "Automatisation, Calcul, Indexation, Distribution"], correct: 0 },
+        { theme: "Informatique", question: "Quel algorithme de tri a une complexité moyenne de O(n log n) ?", answers: ["Tri à bulles", "Tri par sélection", "Tri fusion", "Tri par insertion"], correct: 2 },
+        { theme: "Réseaux", question: "Quelle est la longueur d’une adresse IPv4 en bits ?", answers: ["16", "32", "64", "128"], correct: 1 },
+        { theme: "Programmation", question: "Quel est le rôle principal d’une fonction récursive ?", answers: ["Appeler une autre application", "S’appeler elle-même", "Créer une base de données", "Compiler automatiquement"], correct: 1 },
+        { theme: "Informatique", question: "Quel langage est principalement utilisé pour le développement Android natif ?", answers: ["HTML", "Java", "CSS", "SQL"], correct: 1 },
+        { theme: "Mathématiques", question: "Combien vaut le logarithme décimal de 1000 ?", answers: ["2", "3", "4", "10"], correct: 1 },
+        { theme: "Bases de données", question: "Quelle commande SQL permet de supprimer une table ?", answers: ["DELETE", "REMOVE", "DROP", "CLEAR"], correct: 2 },
+        { theme: "Réseaux", question: "Quel protocole est utilisé pour l’attribution automatique des adresses IP ?", answers: ["DNS", "DHCP", "FTP", "SMTP"], correct: 1 },
+        { theme: "Sciences", question: "Quelle est la vitesse approximative de la lumière dans le vide ?", answers: ["30 000 km/s", "150 000 km/s", "300 000 km/s", "500 000 km/s"], correct: 2 },
+        { theme: "Programmation", question: "Quel principe de programmation consiste à cacher les détails internes d’un objet ?", answers: ["Héritage", "Encapsulation", "Compilation", "Récursivité"], correct: 1 },
+        { theme: "Informatique", question: "Que signifie API ?", answers: ["Application Programming Interface", "Advanced Program Internet", "Automatic Process Integration", "Application Private Information"], correct: 0 },
+        { theme: "Mathématiques", question: "Quelle est la valeur de 5 factorielle ?", answers: ["25", "60", "100", "120"], correct: 3 },
+        { theme: "Réseaux", question: "Quel port est utilisé par défaut par HTTPS ?", answers: ["21", "25", "80", "443"], correct: 3 },
+        { theme: "Bases de données", question: "Quelle propriété garantit qu’une clé étrangère référence une ligne existante ?", answers: ["Intégrité référentielle", "Atomicité", "Indexation", "Normalisation"], correct: 0 },
+        { theme: "Programmation", question: "Quel est le résultat de 10 % 3 en Python ?", answers: ["0", "1", "2", "3"], correct: 1 },
+        { theme: "Informatique", question: "Quel système de numération utilise uniquement 0 et 1 ?", answers: ["Décimal", "Octal", "Binaire", "Hexadécimal"], correct: 2 }
+    ]
 };
 
-
-/* 2. INITIALISATION */
-
 document.addEventListener("DOMContentLoaded", function () {
+    const screens = document.querySelectorAll("[data-screen]");
+    const notice = document.getElementById("notice");
+    const startForm = document.getElementById("formStart");
+    const nameInput = document.getElementById("prenom");
+    const questionForm = document.getElementById("formQuiz");
+    const answerList = document.getElementById("answerList");
+    const nextButton = document.getElementById("btnSuivant");
+    const timerLabel = document.getElementById("timer");
+    const leaderboardBody = document.getElementById("leaderboardBody");
+    const storageKey = "quizAventureClassement";
+    const levelNames = {
+        facile: "Facile",
+        moyen: "Moyen",
+        difficile: "Difficile"
+    };
+    const pointsPerQuestion = {
+        facile: 10,
+        moyen: 13,
+        difficile: 14
+    };
 
-    const $ = id => document.getElementById(id);
+    let player = "";
+    let level = "";
+    let questions = [];
+    let questionNumber = 0;
+    let score = 0;
+    let secondsLeft = 20;
+    let timerId = null;
+    let questionLocked = false;
+    let audioContext = null;
 
-    let currentLanguage =
-        localStorage.getItem("bnbm-language") || "fr";
-
-    if (!translations[currentLanguage]) {
-        currentLanguage = "fr";
-    }
-
-    let cart = [];
-
-    try {
-        cart = JSON.parse(
-            localStorage.getItem("bnbm-cart")
-        ) || [];
-
-        if (!Array.isArray(cart)) {
-            cart = [];
+    function initializeAudio() {
+        const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextConstructor) {
+            return false;
         }
 
-    } catch (error) {
-        cart = [];
-    }
-
-    const productList = $("product-list");
-    const searchInput = $("product-search");
-    const categoryFilter = $("category-filter");
-    const languageSelect = $("language-select");
-
-    const cartItems = $("cart-items");
-    const cartCount = $("cart-count");
-    const cartSubtotal = $("cart-subtotal");
-    const cartTotal = $("cart-total");
-    const orderMessage = $("order-message");
-
-
-    /* 3. FONCTIONS UTILITAIRES */
-
-    function currentText() {
-        return translations[currentLanguage];
-    }
-
-    function money(value) {
-
-        const locale =
-            currentLanguage === "fr" ? "fr-TN" :
-            currentLanguage === "ar" ? "ar-TN" :
-            "en-US";
-
-        return Number(value).toLocaleString(locale, {
-            maximumFractionDigits: 2
-        }) + " DT";
-    }
-
-    function saveCart() {
-
-        localStorage.setItem(
-            "bnbm-cart",
-            JSON.stringify(cart)
-        );
-
-    }
-
-    function setText(id, value) {
-
-        const element = $(id);
-
-        if (element) {
-            element.textContent = value;
-        }
-
-    }
-
-
-    /* 4. RÉCUPÉRER LES PRODUITS DU HTML
-       Aucune création automatique de cartes
-    */
-
-    function getProduct(id) {
-
-        if (!productList) {
-            return null;
-        }
-
-        const button = Array.from(
-            productList.querySelectorAll(".add-button")
-        ).find(btn => btn.dataset.productId === id);
-
-        if (!button) {
-            return null;
-        }
-
-        const card = button.closest(".product-card");
-
-        if (!card) {
-            return null;
-        }
-
-        const nameElement =
-            card.querySelector(".product-name");
-
-        const priceElement =
-            card.querySelector(".product-price");
-
-        const categoryElement =
-            card.querySelector(".product-category");
-
-        const imageElement =
-            card.querySelector("img");
-
-        const name = nameElement
-            ? nameElement.textContent.trim()
-            : id;
-
-        const price = Number(
-            button.dataset.price ||
-            card.dataset.price ||
-            (priceElement
-                ? priceElement.textContent
-                    .replace(/\s/g, "")
-                    .replace(",", ".")
-                    .replace(/[^\d.]/g, "")
-                : 0)
-        );
-
-        const category =
-            button.dataset.category ||
-            card.dataset.category ||
-            "";
-
-        return {
-            id: id,
-            name: name,
-            price: price,
-            category: category,
-            card: card,
-            nameElement: nameElement,
-            categoryElement: categoryElement,
-            image: imageElement
-                ? imageElement.getAttribute("src")
-                : ""
-        };
-
-    }
-
-
-    /* 5. TRADUCTION DE LA PAGE */
-
-    function translatePage() {
-
-        const t = currentText();
-
-        document.documentElement.lang = currentLanguage;
-
-        document.documentElement.dir =
-            currentLanguage === "ar" ? "rtl" : "ltr";
-
-        document.title = "BNBM E-Commerce";
-
-        if (searchInput) {
-            searchInput.placeholder = t.search;
-            searchInput.setAttribute("aria-label", t.search);
-        }
-
-        if (languageSelect) {
-            languageSelect.value = currentLanguage;
-        }
-
-        const textElements = {
-
-            "cart-label": t.cart,
-            "orders-link": t.orders,
-            "all-products-link": t.allProducts,
-
-            "hero-tag": t.heroTag,
-            "hero-title": t.heroTitle,
-            "hero-description": t.heroDescription,
-            "hero-button": t.heroButton,
-
-            "benefit-delivery": t.deliveryTitle,
-            "benefit-delivery-text": t.deliveryText,
-
-            "benefit-payment": t.paymentTitle,
-            "benefit-payment-text": t.paymentText,
-
-            "benefit-quality": t.qualityTitle,
-            "benefit-quality-text": t.qualityText,
-
-            "shop-kicker": t.shopKicker,
-            "shop-title": t.shopTitle,
-            "shop-description": t.shopDescription,
-
-            "category-label": t.categories,
-            "reset-filters": t.reset,
-
-            "cart-kicker": t.cartKicker,
-            "cart-title": t.cartTitle,
-
-            "summary-title": t.summary,
-            "subtotal-label": t.subtotal,
-            "delivery-label": t.delivery,
-            "delivery-price": t.deliveryValue,
-            "total-label": t.total,
-
-            "go-checkout": t.checkout,
-            "clear-cart": t.clear,
-
-            "checkout-kicker": t.checkoutKicker,
-            "checkout-title": t.checkoutTitle,
-            "checkout-description": t.checkoutDescription,
-
-            "name-label": t.name,
-            "email-label": t.email,
-            "phone-label": t.phone,
-            "address-label": t.address,
-            "payment-label": t.payment,
-
-            "confirm-order": t.confirm,
-            "footer-description": t.footer,
-            "search-button": t.searchButton,
-            "no-products": t.noProducts
-
-        };
-
-        Object.entries(textElements).forEach(
-            ([id, value]) => setText(id, value)
-        );
-
-
-        /* Traduction des catégories */
-
-        if (categoryFilter) {
-
-            const selected = categoryFilter.value || "all";
-
-            categoryFilter.innerHTML = "";
-
-            const allOption = document.createElement("option");
-
-            allOption.value = "all";
-            allOption.textContent = t.all;
-
-            categoryFilter.appendChild(allOption);
-
-            Object.entries(t.categoriesNames).forEach(
-                ([key, name]) => {
-
-                    const option =
-                        document.createElement("option");
-
-                    option.value = key;
-                    option.textContent = name;
-
-                    categoryFilter.appendChild(option);
-
-                }
-            );
-
-            categoryFilter.value = selected;
-
-        }
-
-
-        /* Traduction du mode de paiement */
-
-        const paymentMethod = $("payment-method");
-
-        if (paymentMethod) {
-
-            const selectedPayment = paymentMethod.value;
-
-            paymentMethod.innerHTML = `
-                <option value="">${t.choosePayment}</option>
-                <option value="cash">${t.cash}</option>
-                <option value="card">${t.card}</option>
-            `;
-
-            paymentMethod.value = selectedPayment;
-
-        }
-
-
-        /* Traduction des raccourcis */
-
-        const shortcutKeys = [
-            "informatique",
-            "telephones",
-            "vetements",
-            "maison",
-            "beaute",
-            "sport"
-        ];
-
-        document.querySelectorAll(
-            "[data-shortcut-category]"
-        ).forEach((link, index) => {
-
-            if (t.navCategories[index]) {
-
-                link.textContent = t.navCategories[index];
-
-                link.dataset.shortcutCategory =
-                    shortcutKeys[index];
-
+        try {
+            audioContext = audioContext || new AudioContextConstructor();
+            if (audioContext.state === "suspended") {
+                audioContext.resume().catch(function () {
+                    showNotice("Le navigateur a bloqué le son du quiz.");
+                });
             }
-
-        });
-
-
-        /* Traduction des produits déjà présents en HTML */
-
-        if (productList) {
-
-            productList.querySelectorAll(
-                ".product-card"
-            ).forEach(card => {
-
-                const name =
-                    card.querySelector(".product-name");
-
-                if (name) {
-
-                    const translatedName =
-                        name.getAttribute(
-                            "data-" + currentLanguage
-                        );
-
-                    if (translatedName) {
-                        name.textContent = translatedName;
-                    }
-
-                }
-
-                const category =
-                    card.dataset.category ||
-                    card.querySelector(".add-button")
-                        ?.dataset.category;
-
-                const categoryElement =
-                    card.querySelector(".product-category");
-
-                if (
-                    categoryElement &&
-                    t.categoriesNames[category]
-                ) {
-
-                    categoryElement.textContent =
-                        t.categoriesNames[category];
-
-                }
-
-                const button =
-                    card.querySelector(".add-button");
-
-                if (button) {
-                    button.textContent = t.add;
-                }
-
-            });
-
+            return true;
+        } catch (error) {
+            return false;
         }
-
     }
 
-
-    /* 6. RECHERCHE ET FILTRES
-       Les produits existent déjà dans boutique.html
-       Cette fonction ne génère aucun produit
-    */
-
-    function filterProducts() {
-
-        if (!productList) {
+    function playTone(frequency, duration, delay) {
+        if (!audioContext) {
             return;
         }
 
-        const t = currentText();
+        try {
+            const startAt = audioContext.currentTime + (delay || 0);
+            const oscillator = audioContext.createOscillator();
+            const volume = audioContext.createGain();
 
-        const search = searchInput
-            ? searchInput.value.trim().toLowerCase()
-            : "";
-
-        const category = categoryFilter
-            ? categoryFilter.value
-            : "all";
-
-        const columns = productList.querySelectorAll(
-            ".product-column"
-        );
-
-        let count = 0;
-
-        columns.forEach(column => {
-
-            const card =
-                column.querySelector(".product-card");
-
-            if (!card) {
-                return;
-            }
-
-            const nameElement =
-                card.querySelector(".product-name");
-
-            const name = nameElement
-                ? nameElement.textContent.toLowerCase()
-                : "";
-
-            const button =
-                card.querySelector(".add-button");
-
-            const productCategory =
-                card.dataset.category ||
-                button?.dataset.category ||
-                column.dataset.category ||
-                "";
-
-            const matchesSearch =
-                name.includes(search);
-
-            const matchesCategory =
-                category === "all" ||
-                productCategory === category;
-
-            const visible =
-                matchesSearch && matchesCategory;
-
-            column.style.display = visible ? "" : "none";
-
-            if (visible) {
-                count++;
-            }
-
-        });
-
-        setText(
-            "product-count",
-            count + " " + t.product
-        );
-
-        const noProducts = $("no-products");
-
-        if (noProducts) {
-            noProducts.hidden = count !== 0;
+            oscillator.type = "sine";
+            oscillator.frequency.setValueAtTime(frequency, startAt);
+            volume.gain.setValueAtTime(0.0001, startAt);
+            volume.gain.exponentialRampToValueAtTime(0.12, startAt + 0.01);
+            volume.gain.exponentialRampToValueAtTime(0.0001, startAt + duration);
+            oscillator.connect(volume);
+            volume.connect(audioContext.destination);
+            oscillator.start(startAt);
+            oscillator.stop(startAt + duration + 0.01);
+        } catch (error) {
+            showNotice("Le son du quiz n’a pas pu être joué.");
         }
-
     }
 
+    function playValidationSound() {
+        playTone(660, 0.1);
+    }
 
-    /* 7. AFFICHER LE PANIER */
+    function playFailureSound() {
+        playTone(240, 0.16);
+        playTone(180, 0.2, 0.16);
+    }
 
-    function displayCart() {
+    function showNotice(message) {
+        notice.textContent = message;
+        notice.hidden = message === "";
+    }
 
-        const t = currentText();
+    function showScreen(name) {
+        screens.forEach(function (screen) {
+            screen.hidden = screen.dataset.screen !== name;
+        });
+        showNotice("");
+    }
 
-        let total = 0;
-        let totalQuantity = 0;
-
-        if (cartItems) {
-            cartItems.innerHTML = "";
-        }
-
-        cart = cart.filter(item => getProduct(item.id));
-
-        if (cart.length === 0) {
-
-            if (cartItems) {
-
-                cartItems.textContent = t.empty;
-                cartItems.className = "empty-cart";
-
+    function readLeaderboard() {
+        try {
+            const stored = localStorage.getItem(storageKey);
+            if (stored === null) {
+                return [];
             }
 
-        } else {
-
-            if (cartItems) {
-                cartItems.className = "";
+            const records = JSON.parse(stored);
+            if (!Array.isArray(records)) {
+                throw new Error("Format de classement invalide");
             }
 
-            cart.forEach(item => {
-
-                const product = getProduct(item.id);
-
-                if (!product) {
-                    return;
+            return records.filter(function (record) {
+                return record &&
+                    typeof record.name === "string" &&
+                    Number.isInteger(record.score) &&
+                    typeof record.level === "string" &&
+                    Object.prototype.hasOwnProperty.call(pointsPerQuestion, record.level);
+            }).map(function (record) {
+                if (record.scoreVersion === 2) {
+                    return record;
                 }
 
-                const quantity = Math.max(
-                    1,
-                    Number(item.quantity) || 1
-                );
-
-                item.quantity = quantity;
-
-                const lineTotal =
-                    product.price * quantity;
-
-                total += lineTotal;
-                totalQuantity += quantity;
-
-                if (!cartItems) {
-                    return;
-                }
-
-                const row = document.createElement("div");
-                row.className = "cart-item";
-
-                const details =
-                    document.createElement("div");
-
-                const name =
-                    document.createElement("p");
-
-                name.className = "cart-item-name";
-                name.textContent = product.name;
-
-                const information =
-                    document.createElement("p");
-
-                information.className =
-                    "cart-item-details";
-
-                information.textContent =
-                    quantity + " × " +
-                    money(product.price) + " = " +
-                    money(lineTotal);
-
-                details.append(name, information);
-
-                const actions =
-                    document.createElement("div");
-
-                actions.className = "cart-item-actions";
-
-                const decrease =
-                    document.createElement("button");
-
-                decrease.className = "quantity-button";
-                decrease.type = "button";
-                decrease.textContent = "−";
-                decrease.dataset.action = "decrease";
-                decrease.dataset.id = item.id;
-
-                const quantityText =
-                    document.createElement("span");
-
-                quantityText.textContent = quantity;
-
-                const increase =
-                    document.createElement("button");
-
-                increase.className = "quantity-button";
-                increase.type = "button";
-                increase.textContent = "+";
-                increase.dataset.action = "increase";
-                increase.dataset.id = item.id;
-
-                const remove =
-                    document.createElement("button");
-
-                remove.className = "remove-button";
-                remove.type = "button";
-                remove.textContent = t.remove;
-                remove.dataset.action = "remove";
-                remove.dataset.id = item.id;
-
-                actions.append(
-                    decrease,
-                    quantityText,
-                    increase,
-                    remove
-                );
-
-                row.append(details, actions);
-
-                cartItems.appendChild(row);
-
+                const points = pointsPerQuestion[record.level];
+                return {
+                    ...record,
+                    score: points ? record.score * points : record.score,
+                    scoreVersion: 2
+                };
             });
-
+        } catch (error) {
+            showNotice("Le classement local est indisponible dans ce navigateur.");
+            return [];
         }
-
-        if (cartCount) {
-            cartCount.textContent = totalQuantity;
-        }
-
-        if (cartSubtotal) {
-            cartSubtotal.textContent = money(total);
-        }
-
-        if (cartTotal) {
-            cartTotal.textContent = money(total);
-        }
-
-        saveCart();
-
     }
 
+    function saveResult() {
+        const records = readLeaderboard();
+        const normalizedName = player.trim().toLocaleLowerCase("fr");
+        const existing = records.find(function (record) {
+            return record.name.trim().toLocaleLowerCase("fr") === normalizedName;
+        });
+        const entry = {
+            name: player,
+            score: score,
+            level: level,
+            scoreVersion: 2,
+            date: new Date().toISOString()
+        };
 
-    /* 8. AJOUTER UN PRODUIT AU PANIER */
-
-    if (productList) {
-
-        productList.addEventListener("click", function (event) {
-
-            const button =
-                event.target.closest(".add-button");
-
-            if (!button) {
-                return;
+        if (existing) {
+            if (score > existing.score) {
+                Object.assign(existing, entry);
             }
+        } else {
+            records.push(entry);
+        }
 
-            const id = button.dataset.productId;
-
-            const product = getProduct(id);
-
-            if (!product) {
-                return;
-            }
-
-            const existing = cart.find(
-                item => item.id === id
-            );
-
-            if (existing) {
-
-                existing.quantity++;
-
-            } else {
-
-                cart.push({
-                    id: id,
-                    quantity: 1
-                });
-
-            }
-
-            displayCart();
-
-            button.textContent = currentText().added;
-
-            setTimeout(() => {
-
-                if (button.isConnected) {
-                    button.textContent = currentText().add;
-                }
-
-            }, 900);
-
+        records.sort(function (a, b) {
+            return b.score - a.score || a.name.localeCompare(b.name, "fr");
         });
 
+        try {
+            localStorage.setItem(storageKey, JSON.stringify(records));
+        } catch (error) {
+            showNotice("Le résultat est affiché, mais le classement n’a pas pu être sauvegardé.");
+        }
     }
 
+    function renderLeaderboard() {
+        const records = readLeaderboard().slice(0, 5);
+        leaderboardBody.replaceChildren();
 
-    /* 9. MODIFIER LE PANIER */
+        records.forEach(function (record, index) {
+            const row = document.createElement("tr");
+            const position = document.createElement("td");
+            const name = document.createElement("td");
+            const result = document.createElement("td");
+            const difficulty = document.createElement("td");
+            const medals = ["🥇", "🥈", "🥉"];
 
-    if (cartItems) {
-
-        cartItems.addEventListener("click", function (event) {
-
-            const button =
-                event.target.closest("button[data-action]");
-
-            if (!button) {
-                return;
-            }
-
-            const id = button.dataset.id;
-            const action = button.dataset.action;
-
-            const item = cart.find(
-                product => product.id === id
-            );
-
-            if (!item) {
-                return;
-            }
-
-            if (action === "increase") {
-                item.quantity++;
-            }
-
-            if (action === "decrease") {
-
-                item.quantity--;
-
-                if (item.quantity <= 0) {
-
-                    cart = cart.filter(
-                        product => product.id !== id
-                    );
-
-                }
-
-            }
-
-            if (action === "remove") {
-
-                cart = cart.filter(
-                    product => product.id !== id
-                );
-
-            }
-
-            displayCart();
-
+            position.textContent = (index + 1) + (medals[index] ? " " + medals[index] : "");
+            name.textContent = record.name;
+            const maximum = pointsPerQuestion[record.level] * 20;
+            result.textContent = record.score + " / " + maximum + " points";
+            difficulty.textContent = levelNames[record.level] || record.level;
+            row.append(position, name, result, difficulty);
+            leaderboardBody.appendChild(row);
         });
 
+        document.getElementById("leaderboardEmpty").hidden = records.length !== 0;
+        document.getElementById("leaderboardTable").hidden = records.length === 0;
     }
 
-
-    /* 10. VIDER LE PANIER */
-
-    if ($("clear-cart")) {
-
-        $("clear-cart").addEventListener(
-            "click",
-            function () {
-
-                cart = [];
-                displayCart();
-
-            }
-        );
-
+    function shuffle(items) {
+        for (let index = items.length - 1; index > 0; index--) {
+            const swapIndex = Math.floor(Math.random() * (index + 1));
+            const current = items[index];
+            items[index] = items[swapIndex];
+            items[swapIndex] = current;
+        }
+        return items;
     }
 
+    function startQuestion() {
+        const question = questions[questionNumber];
+        questionLocked = false;
+        secondsLeft = 20;
+        timerLabel.textContent = secondsLeft;
+        nextButton.disabled = false;
+        document.getElementById("playerLabel").textContent = player;
+        document.getElementById("levelLabel").textContent = levelNames[level];
+        document.getElementById("currentScore").textContent = score;
+        document.getElementById("themeLabel").textContent = question.theme;
+        document.getElementById("questionLabel").textContent = question.question;
+        answerList.replaceChildren();
 
-    /* 11. RECHERCHE ET FILTRES */
+        question.answers.forEach(function (answer, index) {
+            const label = document.createElement("label");
+            const input = document.createElement("input");
+            const text = document.createElement("span");
 
-    if (searchInput) {
-
-        searchInput.addEventListener(
-            "input",
-            filterProducts
-        );
-
-    }
-
-    if (categoryFilter) {
-
-        categoryFilter.addEventListener(
-            "change",
-            filterProducts
-        );
-
-    }
-
-    if ($("search-button")) {
-
-        $("search-button").addEventListener(
-            "click",
-            function () {
-
-                filterProducts();
-
-                if ($("produits")) {
-
-                    $("produits").scrollIntoView({
-                        behavior: "smooth"
-                    });
-
-                }
-
-            }
-        );
-
-    }
-
-    if ($("reset-filters")) {
-
-        $("reset-filters").addEventListener(
-            "click",
-            function () {
-
-                if (searchInput) {
-                    searchInput.value = "";
-                }
-
-                if (categoryFilter) {
-                    categoryFilter.value = "all";
-                }
-
-                filterProducts();
-
-            }
-        );
-
-    }
-
-    document.querySelectorAll(
-        "[data-shortcut-category]"
-    ).forEach(link => {
-
-        link.addEventListener("click", function () {
-
-            if (categoryFilter) {
-
-                categoryFilter.value =
-                    link.dataset.shortcutCategory;
-
-            }
-
-            if (searchInput) {
-                searchInput.value = "";
-            }
-
-            filterProducts();
-
+            label.className = "reponse";
+            input.type = "radio";
+            input.name = "reponse";
+            input.value = index;
+            input.required = true;
+            text.textContent = answer;
+            label.append(input, text);
+            answerList.appendChild(label);
         });
 
+        showScreen("quiz");
+        timerId = window.setInterval(function () {
+            secondsLeft = Math.max(0, secondsLeft - 1);
+            timerLabel.textContent = secondsLeft;
+            if (secondsLeft === 0) {
+                finishQuestion(null);
+            } else if (secondsLeft <= 5) {
+                playTone(760, 0.06);
+            }
+        }, 1000);
+    }
+
+    function finishQuestion(answerIndex) {
+        if (questionLocked) {
+            return;
+        }
+
+        questionLocked = true;
+        window.clearInterval(timerId);
+        nextButton.disabled = true;
+
+        if (answerIndex !== null) {
+            playValidationSound();
+        }
+
+        if (answerIndex !== null &&
+            Number(answerIndex) === questions[questionNumber].correct) {
+            score += pointsPerQuestion[level];
+        } else {
+            playFailureSound();
+        }
+        document.getElementById("currentScore").textContent = score;
+
+        questionNumber++;
+        if (questionNumber < questions.length) {
+            startQuestion();
+            return;
+        }
+
+        showResult();
+    }
+
+    function showResult() {
+        saveResult();
+        document.getElementById("resultName").textContent = player;
+        const maximumScore = questions.length * pointsPerQuestion[level];
+        document.getElementById("finalScore").textContent =
+            score + " / " + maximumScore + " points";
+        document.getElementById("resultLevel").textContent = levelNames[level];
+
+        const feedback = document.getElementById("resultFeedback");
+        if (score === maximumScore) {
+            feedback.textContent = "Excellent ! Tu as répondu correctement à toutes les questions !";
+        } else if (score >= maximumScore / 2) {
+            feedback.textContent = "Très bien ! Continue tes efforts !";
+        } else {
+            feedback.textContent = "Ne te décourage pas ! Tu peux faire mieux !";
+        }
+
+        showScreen("result");
+    }
+
+    startForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        player = nameInput.value.trim();
+
+        if (player.length === 0 || Array.from(player).length > 30) {
+            showNotice("Saisis un prénom de 1 à 30 caractères.");
+            return;
+        }
+
+        nameInput.value = player;
+        document.getElementById("welcomePlayer").textContent =
+            "Bienvenue " + player + " ! Choisis le niveau que tu souhaites relever.";
+        showScreen("levels");
     });
 
-
-    /* 12. CHANGER DE LANGUE */
-
-    if (languageSelect) {
-
-        languageSelect.addEventListener(
-            "change",
-            function () {
-
-                currentLanguage = languageSelect.value;
-
-                if (!translations[currentLanguage]) {
-                    currentLanguage = "fr";
-                }
-
-                localStorage.setItem(
-                    "bnbm-language",
-                    currentLanguage
-                );
-
-                translatePage();
-                filterProducts();
-                displayCart();
-
+    document.querySelectorAll("[data-level]").forEach(function (button) {
+        button.addEventListener("click", function () {
+            level = button.dataset.level;
+            if (!Array.isArray(quizQuestions[level])) {
+                showNotice("Les questions de ce niveau sont introuvables.");
+                return;
             }
-        );
 
-    }
-
-
-    /* 13. ALLER AU FORMULAIRE */
-
-    if ($("go-checkout")) {
-
-        $("go-checkout").addEventListener(
-            "click",
-            function () {
-
-                if ($("commande")) {
-
-                    $("commande").scrollIntoView({
-                        behavior: "smooth",
-                        block: "start"
-                    });
-
-                }
-
+            questions = shuffle(quizQuestions[level].slice());
+            questionNumber = 0;
+            score = 0;
+            const soundAvailable = initializeAudio();
+            startQuestion();
+            if (!soundAvailable) {
+                showNotice("Le son n’est pas disponible dans ce navigateur.");
             }
-        );
+        });
+    });
 
-    }
+    questionForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const selected = answerList.querySelector('input[name="reponse"]:checked');
+        if (selected) {
+            finishQuestion(selected.value);
+        }
+    });
 
+    document.querySelectorAll("[data-action]").forEach(function (button) {
+        button.addEventListener("click", function () {
+            const action = button.dataset.action;
+            window.clearInterval(timerId);
 
-    /* 14. VALIDATION DE LA COMMANDE */
-
-    const checkoutForm = $("checkout-form");
-
-    if (checkoutForm) {
-
-        checkoutForm.addEventListener(
-            "submit",
-            function (event) {
-
-                event.preventDefault();
-
-                const t = currentText();
-
-                if (!orderMessage) {
-                    return;
-                }
-
-                orderMessage.textContent = "";
-                orderMessage.className = "";
-
-                if (cart.length === 0) {
-
-                    orderMessage.textContent =
-                        t.emptyError;
-
-                    orderMessage.className =
-                        "order-error";
-
-                    return;
-
-                }
-
-                const name =
-                    $("customer-name").value.trim();
-
-                const email =
-                    $("customer-email").value.trim();
-
-                const phone =
-                    $("customer-phone").value.trim();
-
-                const address =
-                    $("customer-address").value.trim();
-
-                const payment =
-                    $("payment-method").value;
-
-                if (
-                    !name ||
-                    !email ||
-                    !phone ||
-                    !address ||
-                    !payment
-                ) {
-
-                    orderMessage.textContent =
-                        t.formError;
-
-                    orderMessage.className =
-                        "order-error";
-
-                    return;
-
-                }
-
-                const total = cart.reduce(
-                    (sum, item) => {
-
-                        const product =
-                            getProduct(item.id);
-
-                        return sum + (
-                            product
-                                ? product.price * item.quantity
-                                : 0
-                        );
-
-                    },
-                    0
-                );
-
-                const paymentName =
-                    payment === "cash"
-                        ? t.cashName
-                        : t.cardName;
-
-                orderMessage.textContent =
-                    t.success + " " + name + " ! " +
-                    t.successEnd + " " +
-                    t.total + " : " + money(total) + ". " +
-                    t.paymentMode + " : " +
-                    paymentName + ".";
-
-                orderMessage.className =
-                    "order-success";
-
-                cart = [];
-
-                displayCart();
-
-                checkoutForm.reset();
-
-                orderMessage.scrollIntoView({
-                    behavior: "smooth",
-                    block: "center"
-                });
-
+            if (action === "home") {
+                showScreen("home");
+            } else if (action === "levels") {
+                showScreen("levels");
+            } else if (action === "leaderboard") {
+                renderLeaderboard();
+                showScreen("leaderboard");
+            } else if (action === "replay") {
+                showScreen("levels");
             }
-        );
-
-    }
-
-
-    /* 15. DÉMARRAGE */
-
-    translatePage();
-    filterProducts();
-    displayCart();
+        });
+    });
 
 });
